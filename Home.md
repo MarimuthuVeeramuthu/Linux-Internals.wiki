@@ -5,6 +5,8 @@
 
 
 **FIFO:**
+A named pipe is really just a special kind of file (a FIFO file) on the local hard drive. Unlike a regular file, a FIFO file does not contain any user information. Instead, it allows two or more processes to communicate with each other by reading/writing to/from this file.
+
 ### Basic Concepts:
 * A named pipe works much like as regular pipe, but does have some noticeable differences.
 * Named pipe exists as a device special file in the file system.
@@ -51,3 +53,11 @@ But that could make things faster for you, depending on what you're doing. But a
 
 Also, keep in mind how much slower Hard Drives are than ram. I recall there was some approximation of "You could empty and fill your ram 100s of times in the time it takes you to seek to read a single block of data from Hard Disk". I'm not sure if this is still true in the era of SSDs, but its worth keeping in consideration that Hard Drives are Treacle and RAM is Lightning. ;) 
 
+### Does named pipe modify the filesystem?
+The file object itself is created in the filesystem, but no data is stored in a file system. From the mkpipe(3) manpage:
+
+   A  FIFO special file is similar to a pipe, except that it is created in
+   a different way.  Instead of being an anonymous communications channel,
+   a  FIFO  special  file  is  entered  into  the  file  system by calling
+   mkfifo().
+About the only time the data might be stored on disk is during hibernation when memory is written to the swap space, including buffers - however this an corner case.
